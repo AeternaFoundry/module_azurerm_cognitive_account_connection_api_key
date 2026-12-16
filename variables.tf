@@ -45,6 +45,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.cognitive_account_connection_api_keys : (
+        (v.api_key_key_vault_id == null) == (v.api_key_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both api_key_key_vault_id and api_key_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.cognitive_account_connection_api_keys : (
         can(regex("^[a-zA-Z0-9][a-zA-Z0-9_-]{2,32}$", v.name))
       )
     ])
@@ -64,7 +72,7 @@ EOT
         contains(["AIServices", "ApiManagement", "ApiKey", "AppConfig", "AppInsights", "AzureOpenAI", "BingLLMSearch", "CognitiveService", "CognitiveSearch", "GroundingWithBingSearch", "GroundingWithCustomSearch", "ModelGateway", "OpenAI", "Pinecone", "Serp", "Serverless"], v.category)
       )
     ])
-    error_message = "must be one of: AIServices, ApiManagement, ApiKey, AppConfig, AppInsights, AzureOpenAI, BingLLMSearch, CognitiveService, CognitiveSearch, GroundingWithBingSearch, GroundingWithCustomSearch, ModelGateway, OpenAI, Pinecone, Serp, Serverless"
+    error_message = "must be one of: \"AIServices\", \"ApiManagement\", \"ApiKey\", \"AppConfig\", \"AppInsights\", \"AzureOpenAI\", \"BingLLMSearch\", \"CognitiveService\", \"CognitiveSearch\", \"GroundingWithBingSearch\", \"GroundingWithCustomSearch\", \"ModelGateway\", \"OpenAI\", \"Pinecone\", \"Serp\", \"Serverless\""
   }
   validation {
     condition = alltrue([
